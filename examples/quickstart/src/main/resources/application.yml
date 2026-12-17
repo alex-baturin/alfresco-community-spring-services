@@ -1,5 +1,5 @@
 server:
-  port: ${EXAMPLE_PORT:8090}
+  port: ${EXAMPLE_PORT:8092}
 
 alfresco:
   url: ${ALFRESCO_URL:http://localhost:8082}

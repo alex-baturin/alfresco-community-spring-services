@@ -21,7 +21,7 @@ Defaults are suitable for the project's tested local ACS environment:
 - `ALFRESCO_URL=http://localhost:8082`
 - `ALFRESCO_USERNAME=admin`
 - `ALFRESCO_PASSWORD=admin`
-- example application port: `8090`
+- example application port: `8092`
 
 Override them with environment variables when necessary.
 
@@ -64,7 +64,7 @@ alfresco.content().upload(new StreamingUploadRequest(...));
 Alfresco supports special parent IDs such as `-my-`; alternatively pass a real folder node ID.
 
 ```bash
-curl.exe -X POST "http://localhost:8090/api/alfresco/documents?parentId=-my-&autoRename=true&title=Quickstart&description=Uploaded%20through%20alfresco-community-spring-services" \
+curl.exe -X POST "http://localhost:8092/api/alfresco/documents?parentId=-my-&autoRename=true&title=Quickstart&description=Uploaded%20through%20alfresco-community-spring-services" \
   -F "file=@README.md"
 ```
 
@@ -84,7 +84,7 @@ Response example:
 ### Read node information
 
 ```bash
-curl "http://localhost:8090/api/alfresco/documents/{nodeId}"
+curl "http://localhost:8092/api/alfresco/documents/{nodeId}"
 ```
 
 Uses `alfresco.content().get(nodeId)`.
@@ -92,7 +92,7 @@ Uses `alfresco.content().get(nodeId)`.
 ### Read metadata/properties
 
 ```bash
-curl "http://localhost:8090/api/alfresco/documents/{nodeId}/metadata"
+curl "http://localhost:8092/api/alfresco/documents/{nodeId}/metadata"
 ```
 
 Uses `alfresco.metadata().properties(nodeId)`.
@@ -100,7 +100,7 @@ Uses `alfresco.metadata().properties(nodeId)`.
 ### Download binary content
 
 ```bash
-curl -OJ "http://localhost:8090/api/alfresco/documents/{nodeId}/content"
+curl -OJ "http://localhost:8092/api/alfresco/documents/{nodeId}/content"
 ```
 
 Uses `alfresco.content().downloadTo(nodeId, outputStream)` through Spring MVC `StreamingResponseBody`, so the complete Alfresco response is not first collected into a `byte[]`.
@@ -108,7 +108,7 @@ Uses `alfresco.content().downloadTo(nodeId, outputStream)` through Spring MVC `S
 ### Search
 
 ```bash
-curl "http://localhost:8090/api/alfresco/search?q=README&page=0&size=20"
+curl "http://localhost:8092/api/alfresco/search?q=README&page=0&size=20"
 ```
 
 Uses the typed high-level search result:
@@ -140,7 +140,7 @@ Example error shape:
 For multiline commands in `cmd.exe`, replace the trailing `\` with `^`. For example:
 
 ```bat
-curl.exe -X POST "http://localhost:8090/api/alfresco/documents?parentId=-my-&autoRename=true&title=Quickstart" ^
+curl.exe -X POST "http://localhost:8092/api/alfresco/documents?parentId=-my-&autoRename=true&title=Quickstart" ^
   -F "file=@README.md"
 ```
 
@@ -149,7 +149,7 @@ curl.exe -X POST "http://localhost:8090/api/alfresco/documents?parentId=-my-&aut
 The quickstart includes Spring Boot Actuator to demonstrate the library's optional health integration. With the application running:
 
 ```bash
-curl "http://localhost:8090/actuator/health"
+curl "http://localhost:8092/actuator/health"
 ```
 
 The `alfresco` contributor performs a real Discovery request to the configured repository. Disable it with `ALFRESCO_HEALTH_ENABLED=false`.

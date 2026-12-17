@@ -50,3 +50,12 @@
 - Demonstrates upload with metadata, download, metadata retrieval, typed search and centralized JSON error handling.
 - Includes a Spring context smoke test using only `alfresco.url`, `alfresco.username` and `alfresco.password`.
 - Includes Windows `cmd.exe` / `curl.exe` usage examples.
+
+### Port alignment — 2026-12-17
+
+- `examples/quickstart/src/main/resources/application.yml`: default example server port changed from 8090 to 8092 to avoid collision with ECorp Crypto. Environment variable `EXAMPLE_PORT` remains the override.
+- `examples/quickstart/README.md`: updated local example endpoints to port 8092.
+- `src/main/resources/application.yml.example`: Alfresco server default corrected from 9090 to Docker Traefik port 8082.
+- No Java code, dependency changes, ECorp services, or Docker port bindings modified.
+- Apply relative to the repository root `alfresco-community-spring-services`.
+- Static text checks only; integration tests and live Docker startup were not run.
