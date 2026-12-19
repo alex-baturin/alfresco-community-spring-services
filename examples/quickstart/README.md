@@ -160,7 +160,16 @@ The `alfresco` contributor performs a real Discovery request to the configured r
 curl.exe "http://localhost:8092/api/alfresco/namespaces"
 ```
 
-The controller calls `alfresco.namespaces().listRaw()`. The response is the original Alfresco JSON (including `list.entries[*].entry.prefixUriMap`), not a newly invented DTO. Requires an ACS instance that implements `/namespace-prefix` (tested against Community 26.3.0).
+The quickstart also exposes two convenient high-level methods:
+
+```powershell
+curl.exe "http://localhost:8092/api/alfresco/namespaces/map"
+curl.exe "http://localhost:8092/api/alfresco/namespaces/uri?prefix=cm"
+```
+
+`/namespaces/map` returns a plain JSON object keyed by namespace URI; `/namespaces/uri` returns the URI for `cm` (HTTP 404 for an unknown prefix). These routes call `getPrefixUriMap()` and `getUriByPrefix("cm")` respectively. There is no caching; each call reads the current server registry. Invalid REST response structure is reported as an error, not silently treated as an empty map.
+
+The original `/namespaces` route calls `alfresco.namespaces().listRaw()`. The response is the original Alfresco JSON (including `list.entries[*].entry.prefixUriMap`), not a newly invented DTO. Requires an ACS instance that implements `/namespace-prefix` (tested against Community 26.3.0).
 
 ## Search pagination compatibility / Совместимость пагинации
 

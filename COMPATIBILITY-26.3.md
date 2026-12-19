@@ -22,3 +22,7 @@
 - Тест пропущен **только** при отсутствии токена: это не означает поддержку функциональности. При ошибках сервера либо неправильном продолжении курсора тест падает.
 - Swagger-исправления, сделанные и проверенные для 26.2, сохранены отдельно в `swagger/VERIFIED-CORRECTIONS.md`.
 - Не подменяйте характеристики Community возможностями Enterprise без живой проверки.
+
+## Namespace high-level API / Высокоуровневый API пространств имён
+
+`getPrefixUriMap()` unwraps the live-verified `list.entries[].entry.prefixUriMap` structure into an immutable `Map<String,String>` (URI to prefix). `getUriByPrefix(prefix)` returns an `Optional<String>`; `listRaw()` remains available. Both convenience methods use live REST data and do not cache the registry. The new convenience tests must still be run against the local ACS instance after applying this patch.

@@ -27,7 +27,11 @@ class AlfrescoNamespace26_3IntegrationTest extends AlfrescoIntegrationTestBase {
         assertThat(response.isEmpty())
                 .as("Alfresco should register built-in namespaces: %s", response)
                 .isFalse();
-        // Do not assume the field layout: this DTO intentionally stays raw until verified.
+        // Verified against the real ACS 26.3 shape: list.entries[].entry.prefixUriMap.
+        assertThat(namespaces.getPrefixUriMap())
+                .containsEntry("http://www.alfresco.org/model/content/1.0", "cm");
+        assertThat(namespaces.getUriByPrefix("cm"))
+                .contains("http://www.alfresco.org/model/content/1.0");
         System.out.println("[ACS 26.3] Namespace prefixes (live response): " + response);
     }
 

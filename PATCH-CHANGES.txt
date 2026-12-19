@@ -1,14 +1,30 @@
-Javadoc fix for Alfresco Community Spring Services 1.1.0
+PATCH 1.1.0 - Namespace convenient API (apply over already installed 1.1.0)
 
-Причина: maven-javadoc-plugin:3.12.0:jar завершает сборку из-за 14 предупреждений Javadoc новых методов, добавленных для Alfresco 26.3.
+Changed files:
+- src/main/java/pro/abgrid/alfresco/service/metadata/AlfrescoNamespaceService.java
+- src/test/java/pro/abgrid/alfresco/integration/AlfrescoNamespace26_3IntegrationTest.java
+- examples/quickstart/src/main/java/pro/abgrid/alfresco/example/AlfrescoExampleController.java
+- README.md (both RU and EN sections)
+- examples/quickstart/README.md
+- CHANGELOG.md
+- COMPATIBILITY-26.3.md
+New file:
+- src/test/java/pro/abgrid/alfresco/unit/AlfrescoNamespaceServiceTest.java
+Deleted: none.
 
-Исправлено:
-- документация нового параметра конструктора AlfrescoClient;
-- @return для namespaces(), listRaw(), getNamespacePrefixes(), searchAfterToken(), searchAfter(), nextSearchAfterToken();
-- @param для searchAfter() и сеттеров токенов;
-- Javadoc для конструктора AlfrescoNamespaceService, геттеров/сеттеров Pagination и RequestPagination, hasMoreItems().
-- Исправлен оторванный от метода комментарий в SearchResultPage.
+New high-level methods:
+  Map<String,String> alfresco.namespaces().getPrefixUriMap(); // URI -> prefix
+  Optional<String> alfresco.namespaces().getUriByPrefix("cm");
+  alfresco.namespaces().listRaw(); // unchanged
 
-Изменены только JavaDoc комментарии; сигнатуры и логика Java неизменны. Удалений нет.
-Применить ZIP в корне проекта поверх уже установленного релизного патча 1.1.0.
-Запуск: mvn clean install
+Quickstart endpoints:
+  GET http://localhost:8092/api/alfresco/namespaces (original raw JSON)
+  GET http://localhost:8092/api/alfresco/namespaces/map (flat map)
+  GET http://localhost:8092/api/alfresco/namespaces/uri?prefix=cm (plain URI)
+
+Verify on running ACS 26.3 with env vars ALFRESCO_TEST_URL, ALFRESCO_TEST_USERNAME, ALFRESCO_TEST_PASSWORD:
+  mvn clean install
+  cd examples/quickstart
+  mvn spring-boot:run
+
+Build not executed here (Maven is unavailable in this environment). No Maven version changes.

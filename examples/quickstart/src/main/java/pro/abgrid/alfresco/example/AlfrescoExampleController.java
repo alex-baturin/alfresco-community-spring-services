@@ -101,6 +101,20 @@ public class AlfrescoExampleController {
         return alfresco.namespaces().listRaw();
     }
 
+    /** Returns the namespace URI to prefix map without the Alfresco REST envelope. */
+    @GetMapping("/namespaces/map")
+    public Map<String, String> namespaceMap() {
+        return alfresco.namespaces().getPrefixUriMap();
+    }
+
+    /** Resolves a registered prefix to its namespace URI. */
+    @GetMapping("/namespaces/uri")
+    public ResponseEntity<String> namespaceUri(@RequestParam String prefix) {
+        return alfresco.namespaces().getUriByPrefix(prefix)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     @GetMapping("/search")
     public SearchResultPage search(
             @RequestParam String q,

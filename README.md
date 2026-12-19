@@ -160,7 +160,9 @@ alfresco:
 ### Новое в 1.1.0: пространства имён и поиск
 
 ```java
-// Новая возможность ACS 26.3: ответ в исходном JSON-представлении.
+// ACS 26.3+: удобные методы и исходный JSON при необходимости.
+Map<String, String> uriToPrefix = alfresco.namespaces().getPrefixUriMap();
+Optional<String> contentModelUri = alfresco.namespaces().getUriByPrefix("cm");
 JsonNode namespaces = alfresco.namespaces().listRaw();
 
 // Стандартная пагинация остаётся рекомендуемой для Community.
@@ -756,7 +758,9 @@ optional dependency of the library.
 ### New in 1.1.0: namespaces and search
 
 ```java
-// ACS 26.3 namespace endpoint; raw JSON until a stable DTO is validated.
+// ACS 26.3+: convenient API plus raw JSON when needed.
+Map<String, String> uriToPrefix = alfresco.namespaces().getPrefixUriMap();
+Optional<String> contentModelUri = alfresco.namespaces().getUriByPrefix("cm");
 JsonNode namespaces = alfresco.namespaces().listRaw();
 
 // Offset pagination remains the recommended Community default.

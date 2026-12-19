@@ -4,6 +4,7 @@
 
 - Preserves the published 1.0.0 API and the verified Swagger corrections from ACS 26.2.
 - Adds `AlfrescoClient.namespaces().listRaw()` backed by the new namespace-prefix REST endpoint; live-verified on ACS Community 26.3.0.
+- Adds convenient `namespaces().getPrefixUriMap()` and `getUriByPrefix(prefix)` without removing raw access; includes unit and live integration coverage and quickstart routes.
 - Adds opt-in cursor fields and cursor-availability inspection to typed search; default offset pagination remains unchanged.
 - Community 26.3 returned `hasMoreItems=true` without a continuation token; the live cursor test is skipped with a diagnostic. **Cursor support is not confirmed or advertised for this deployment.**
 - Live verification reported 25 tests, 24 passed, 0 failed/errors, 1 skipped (2026-12-19).
