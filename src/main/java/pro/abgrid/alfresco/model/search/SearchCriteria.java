@@ -26,6 +26,7 @@ public final class SearchCriteria {
     private String nodeType;
     private Integer page = 0;
     private Integer size = 20;
+    private String searchAfterToken;
     private final List<String> clauses = new ArrayList<>();
     private final List<String> filters = new ArrayList<>();
     private final List<Sort> sorts = new ArrayList<>();
@@ -94,6 +95,15 @@ public final class SearchCriteria {
      */
 
     public int size() { return size == null ? 20 : Math.max(1, size); }
+
+    /** Cursor: null for legacy offset paging; empty string for first cursor page. */
+    public String searchAfterToken() { return searchAfterToken; }
+
+    /** Enables cursor paging; use empty string for the first page (26.3+). */
+    public SearchCriteria searchAfter(String token) {
+        this.searchAfterToken = java.util.Objects.requireNonNull(token, "token");
+        return this;
+    }
         /**
      * <p><strong>RU:</strong> Возвращает immutable список дополнительных query clauses.</p>
      * <p><strong>EN:</strong> Returns an immutable list of additional query clauses.</p>

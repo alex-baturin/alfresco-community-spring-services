@@ -1,6 +1,6 @@
 <a id="russian-version"></a>
 
-# Alfresco Community Spring Services 1.0.0
+# Alfresco Community Spring Services 1.1.0
 
 Высокоуровневый интеграционный слой для Alfresco Community Edition на
 Spring Boot 4.1 / Java 21, построенный поверх сгенерированного
@@ -21,7 +21,26 @@ Spring Boot 4.1 / Java 21, построенный поверх сгенерир�
 сервисы являются дополнительным слоем и не препятствуют прямому
 использованию сгенерированных API.
 
-## Проверенный стек выполнения
+## Проверенные версии и ограничения релиза 1.1.0
+
+Проверена совместимость с **ACS Community 26.3.0** (живые тесты, 19.12.2026): 25 тестов, 24 пройдено, 1 пропущен, ошибок нет. Новый Namespace Prefixes API отвечает; курсор поиска не выдаётся данным экземпляром Community (тест корректно пропускается). Это **не подтверждение** работы курсорной пагинации. Обычная пагинация `skipCount/maxItems` сохраняется. Полный протокол ограничений: [COMPATIBILITY-26.3.md](COMPATIBILITY-26.3.md).
+
+Актуальный стек 26.3: `docker/community-compose-tested.yaml` (также сохранён отдельный снимок `docker/community-compose-26.3.yaml`):
+
+| Компонент | Образ |
+|---|---|
+| Repository | `docker.io/alfresco/alfresco-content-repository-community:26.3.0` |
+| Transform Core | `alfresco/alfresco-transform-core-aio:5.5.0` |
+| Share | `docker.io/alfresco/alfresco-share:26.3.0` |
+| Elasticsearch / Kibana | `8.17.10` |
+| Batch Indexing | `docker.io/alfresco/alfresco-elasticsearch-batch-indexing:5.10.0` |
+| Content App | `alfresco/alfresco-content-app:9.0.0` |
+| Control Center | `quay.io/alfresco/alfresco-control-center:12.0.3` |
+| PostgreSQL | `17.9` |
+
+Ниже сохранён исторический эталонный стек релиза 1.0.0 (ACS 26.2); его версии нельзя смешивать с новой конфигурацией.
+
+## Проверенный стек выполнения 1.0.0 (архив)
 
 Интеграционный набор тестов этого релиза выполнялся на приведённом ниже
 стеке Docker Compose. Это **проверенные версии тестового окружения**, а
@@ -30,7 +49,7 @@ Spring Boot 4.1 / Java 21, построенный поверх сгенерир�
   --------------------------------------------------------------------------------------------
   Компонент                Проверенный образ / версия
   ------------------------ -------------------------------------------------------------------
-  `alfresco`               `docker.io/alfresco/alfresco-content-repository-community:26.2.4`
+  `alfresco`               `docker.io/alfresco/alfresco-content-repository-community:26.2.0`
 
   `transform-core-aio`     `alfresco/alfresco-transform-core-aio:5.4.5`
 
@@ -54,8 +73,9 @@ Spring Boot 4.1 / Java 21, построенный поверх сгенерир�
 **Traefik (прокси) --- 3.6**
 
 Копия использованного compose-файла сохранена как
-`docker/community-compose-tested.yaml` в качестве эталона проверенного
-тестового стека.
+`docker/backup/community-compose-tested.yaml` в качестве архивного эталона
+проверенного стека 26.2. Актуальный `docker/community-compose-tested.yaml`
+содержит конфигурацию 26.3.
 
 Версии репозитория и Share, на которых выполнялся интеграционный набор
 тестов: **Alfresco Community Edition 26.2.0.0** / **Alfresco Share
@@ -102,7 +122,7 @@ Content Services могут предоставлять совместимые RE
 `AlfrescoAssociationService`, `AlfrescoCategoryService`,
 `AlfrescoQueryService`, `AlfrescoAuditService`,
 `AlfrescoActivityService`, `AlfrescoPreferenceService`,
-`AlfrescoImageService` и `AlfrescoInfoService`.
+`AlfrescoImageService`, `AlfrescoInfoService` и новый `AlfrescoNamespaceService`.
 
 ## Конфигурация
 
@@ -137,6 +157,19 @@ alfresco:
 
 ## Примеры
 
+### Новое в 1.1.0: пространства имён и поиск
+
+```java
+// Новая возможность ACS 26.3: ответ в исходном JSON-представлении.
+JsonNode namespaces = alfresco.namespaces().listRaw();
+
+// Стандартная пагинация остаётся рекомендуемой для Community.
+SearchResultPage page = alfresco.search().userQueryTyped("contract", 0, 20);
+```
+
+Для курсорного режима предусмотрены `SearchCriteria.searchAfter("")`, `SearchResultPage.nextSearchAfterToken()` и `hasNextSearchAfterToken()`. **Не используйте курсор автоматически**: на протестированном ACS Community 26.3 сервер сообщил о следующей странице, но токен не вернул. См. [отчёт совместимости](COMPATIBILITY-26.3.md) и [запускаемый пример](examples/quickstart/README.md).
+
+
 ``` java
 NodeEntry file = documents.upload(new UploadRequest(folderId, "contract.docx", bytes));
 ContentResource content = documents.download(file.getEntry().getId()); // удобно для небольших файлов
@@ -158,7 +191,7 @@ SearchPage result = search.afts("cm:name:'*.pdf'", 0, 50);
 
 Отдельное приложение-потребитель находится в
 [`examples/quickstart`](examples/quickstart). Оно использует опубликованную
-зависимость `pro.abgrid:alfresco-community-spring-services:1.0.0` и
+зависимость `pro.abgrid:alfresco-community-spring-services:1.1.0` и
 демонстрирует загрузку, скачивание, работу с метаданными, типизированный
 поиск и централизованную обработку ошибок ACS через высокоуровневый
 `AlfrescoClient`.
@@ -188,15 +221,15 @@ mvn clean verify
   -----------------------------------------------------------------------------------
   Артефакт                                                 Назначение
   -------------------------------------------------------- --------------------------
-  `alfresco-community-spring-services-1.0.0.jar`           Основной JAR библиотеки,
+  `alfresco-community-spring-services-1.1.0.jar`           Основной JAR библиотеки,
                                                            используемый как
                                                            зависимость приложения.
 
-  `alfresco-community-spring-services-1.0.0-sources.jar`   Исходный код Java для
+  `alfresco-community-spring-services-1.1.0-sources.jar`   Исходный код Java для
                                                            навигации в IDE, отладки и
                                                            подключения исходников.
 
-  `alfresco-community-spring-services-1.0.0-javadoc.jar`   Сгенерированный RU/EN API
+  `alfresco-community-spring-services-1.1.0-javadoc.jar`   Сгенерированный RU/EN API
                                                            JavaDoc для IDE и
                                                            публикации в репозитории.
   -----------------------------------------------------------------------------------
@@ -527,7 +560,7 @@ alfresco:
 
 ## HTTP-транспорт, потоковая передача и health check
 
-Транспортный слой версии 1.0.0 использует один общий JDK `HttpClient`
+Транспортный слой, введённый в 1.0.0, использует один общий JDK `HttpClient`
 для всех групп Alfresco HTTP Service. Это обеспечивает повторное
 использование соединений/keep-alive без добавления зависимости Apache
 HttpClient. Значение `alfresco.http.connect-timeout` по умолчанию ---
@@ -572,7 +605,7 @@ Edition 26.2.0.
 
 # English version
 
-# Alfresco Community Spring Services 1.0.0
+# Alfresco Community Spring Services 1.1.0
 
 High-level Spring Boot 4.1 / Java 21 integration layer for Alfresco
 Community Edition, built on top of the generated typed Alfresco REST
@@ -590,7 +623,26 @@ The original low-level client is intentionally preserved. High-level
 services are an additional layer and do not prevent direct use of the
 generated APIs.
 
-## Verified runtime stack
+## Verified releases and limitations (1.1.0)
+
+**ACS Community 26.3.0** live verification (December 19, 2026): 25 tests, 24 passed, 1 skipped, zero failures/errors. The Namespace Prefixes REST API responded successfully. The tested Community deployment returned no search continuation token, so cursor paging is **not confirmed**; ordinary `skipCount/maxItems` remains the default. See [COMPATIBILITY-26.3.md](COMPATIBILITY-26.3.md).
+
+Current ACS 26.3 stack: `docker/community-compose-tested.yaml` (also available as `docker/community-compose-26.3.yaml`):
+
+| Component | Image |
+|---|---|
+| Repository | `docker.io/alfresco/alfresco-content-repository-community:26.3.0` |
+| Transform Core | `alfresco/alfresco-transform-core-aio:5.5.0` |
+| Share | `docker.io/alfresco/alfresco-share:26.3.0` |
+| Elasticsearch / Kibana | `8.17.10` |
+| Batch Indexing | `docker.io/alfresco/alfresco-elasticsearch-batch-indexing:5.10.0` |
+| Content App | `alfresco/alfresco-content-app:9.0.0` |
+| Control Center | `quay.io/alfresco/alfresco-control-center:12.0.3` |
+| PostgreSQL | `17.9` |
+
+The historical 1.0.0 / ACS 26.2 compose baseline is retained below; its component versions are not the current 26.3 stack.
+
+## Verified runtime stack for 1.0.0 (archive)
 
 The integration suite for this release was executed against the exact
 Docker Compose stack below. These are **verified test-environment
@@ -599,7 +651,7 @@ versions**, not mandatory transitive dependencies of this library.
   --------------------------------------------------------------------------------------------
   Component                Verified image / version
   ------------------------ -------------------------------------------------------------------
-  `alfresco`               `docker.io/alfresco/alfresco-content-repository-community:26.2.4`
+  `alfresco`               `docker.io/alfresco/alfresco-content-repository-community:26.2.0`
 
   `transform-core-aio`     `alfresco/alfresco-transform-core-aio:5.4.5`
 
@@ -621,8 +673,9 @@ versions**, not mandatory transitive dependencies of this library.
   --------------------------------------------------------------------------------------------
 
 **Traefik (proxy) --- 3.6** A copy of the supplied compose file is
-retained as `docker/community-compose-tested.yaml` as a reference for
-the verified test stack.
+retained as `docker/backup/community-compose-tested.yaml` as a reference for
+the original 26.2 test stack. The current `docker/community-compose-tested.yaml`
+uses the ACS 26.3 images.
 
 The repository and Share versions tested by the integration suite are
 **Alfresco Community Edition 26.2.0.0** / **Alfresco Share 26.2.0**.
@@ -700,6 +753,19 @@ optional dependency of the library.
 
 ## Examples
 
+### New in 1.1.0: namespaces and search
+
+```java
+// ACS 26.3 namespace endpoint; raw JSON until a stable DTO is validated.
+JsonNode namespaces = alfresco.namespaces().listRaw();
+
+// Offset pagination remains the recommended Community default.
+SearchResultPage page = alfresco.search().userQueryTyped("contract", 0, 20);
+```
+
+Optional cursor helpers are `SearchCriteria.searchAfter("")`, `SearchResultPage.nextSearchAfterToken()` and `hasNextSearchAfterToken()`. **Do not enable cursor paging automatically**: the tested Community 26.3 instance did not return a continuation token even when more results existed. See the [compatibility report](COMPATIBILITY-26.3.md) and [runnable example](examples/quickstart/README.md).
+
+
 ``` java
 NodeEntry file = documents.upload(new UploadRequest(folderId, "contract.docx", bytes));
 ContentResource content = documents.download(file.getEntry().getId()); // convenient for small files
@@ -721,7 +787,7 @@ that every source/target format is available.
 
 A separate consumer application is available in
 [`examples/quickstart`](examples/quickstart). It uses the published
-`pro.abgrid:alfresco-community-spring-services:1.0.0` dependency and
+`pro.abgrid:alfresco-community-spring-services:1.1.0` dependency and
 demonstrates upload, download, metadata, typed search and centralized ACS
 error handling through the high-level `AlfrescoClient`.
 
@@ -750,14 +816,14 @@ A successful build must produce the following artifacts in `target/`:
   -----------------------------------------------------------------------------------
   Artifact                                                 Purpose
   -------------------------------------------------------- --------------------------
-  `alfresco-community-spring-services-1.0.0.jar`           Main library JAR used as
+  `alfresco-community-spring-services-1.1.0.jar`           Main library JAR used as
                                                            an application dependency.
 
-  `alfresco-community-spring-services-1.0.0-sources.jar`   Java sources for IDE
+  `alfresco-community-spring-services-1.1.0-sources.jar`   Java sources for IDE
                                                            navigation, debugging and
                                                            source attachment.
 
-  `alfresco-community-spring-services-1.0.0-javadoc.jar`   Generated RU/EN API
+  `alfresco-community-spring-services-1.1.0-javadoc.jar`   Generated RU/EN API
                                                            JavaDoc for IDEs and
                                                            repository publication.
   -----------------------------------------------------------------------------------
@@ -1072,7 +1138,7 @@ ACS failed to apply the write.
 
 ## HTTP transport, streaming and health
 
-The 1.0.0 transport layer uses one shared JDK `HttpClient` for all
+The transport layer introduced in 1.0.0 uses one shared JDK `HttpClient` for all
 Alfresco HTTP Service groups. This gives connection reuse/keep-alive
 without introducing an Apache HttpClient dependency.
 `alfresco.http.connect-timeout` defaults to `5s`;

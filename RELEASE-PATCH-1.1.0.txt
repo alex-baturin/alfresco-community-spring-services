@@ -1,0 +1,39 @@
+Alfresco Community Spring Services — release 1.1.0 patch
+=========================================================
+
+RU
+Патч накладывается на текущую рабочую копию проекта после предыдущих патчей ACS 26.3.
+Распаковать в корень проекта alfresco-community-spring-services с сохранением путей.
+12 файлов проекта: 11 изменённых и 1 новый docker/community-compose-26.3.yaml.
+Удалений нет. Версии 1.0.0 в исторических разделах оставлены намеренно.
+
+Включено:
+- pom.xml, quickstart pom.xml: версия 1.1.0
+- generation-manifest.json: версия выпуска
+- двуязычный README: 26.3, namespace API, курсоры и ограничения
+- CHANGELOG.md, RELEASE.md, COMPATIBILITY-26.3.md: описание релиза
+- quickstart: пример GET /api/alfresco/namespaces; документация quickstart и examples
+- обновлён основной docker/community-compose-tested.yaml на ACS 26.3; резервная копия ACS 26.2 сохранена в docker/backup/; также приложен отдельный снимок 26.3
+
+Проверка (в PowerShell, с работающим ACS):
+  $env:ALFRESCO_TEST_URL="http://localhost:8082"
+  $env:ALFRESCO_TEST_USERNAME="admin"
+  $env:ALFRESCO_TEST_PASSWORD="admin"
+  mvn clean verify
+  mvn clean install
+  cd examples/quickstart
+  mvn test
+  mvn spring-boot:run
+  curl.exe http://localhost:8092/api/alfresco/namespaces
+
+Внимание: сборка здесь не запускалась (нет Maven CLI). Релиз 1.1.0 ещё не опубликован.
+Не коммитьте реальные учётные данные при замене compose на производственную конфигурацию.
+
+EN
+Apply over the working source tree *after* the earlier ACS 26.3 patches.
+Preserves the historical 1.0.0/ACS 26.2 baseline and Swagger corrections.
+Run the root verify/install first; then verify the quickstart consumer.
+No file deletions; this patch does not publish to GitHub or Maven Central.
+
+RU: Важно: основной compose обновлён на 26.3; резервная копия в docker/backup не перезаписывается.
+EN: The active compose is updated to 26.3; historical docker/backup remains unchanged.

@@ -56,6 +56,12 @@ public class Pagination {
 
     private Long maxItems;
 
+    /** Opaque cursor for the following result page; null when absent. */
+    private String nextSearchAfterToken;
+
+    public String getNextSearchAfterToken() { return nextSearchAfterToken; }
+    public void setNextSearchAfterToken(String token) { this.nextSearchAfterToken = token; }
+
     /**
      * RU: Создаёт экземпляр Pagination.
      * EN: Creates a Pagination instance.

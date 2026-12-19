@@ -26,6 +26,12 @@ public class RequestPagination {
 
     private Integer skipCount;
 
+    /** Opaque deep paging cursor (Alfresco 26.3+); empty string starts cursor paging. */
+    private String searchAfterToken;
+
+    public String getSearchAfterToken() { return searchAfterToken; }
+    public void setSearchAfterToken(String searchAfterToken) { this.searchAfterToken = searchAfterToken; }
+
     /**
      * RU: Создаёт экземпляр RequestPagination.
      * EN: Creates a RequestPagination instance.

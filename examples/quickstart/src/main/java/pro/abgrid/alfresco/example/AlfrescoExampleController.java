@@ -1,5 +1,6 @@
 package pro.abgrid.alfresco.example;
 
+import tools.jackson.databind.JsonNode;
 import pro.abgrid.alfresco.dto.core.Node;
 import pro.abgrid.alfresco.dto.core.NodeEntry;
 import pro.abgrid.alfresco.model.StreamingUploadRequest;
@@ -92,6 +93,12 @@ public class AlfrescoExampleController {
                                 .build()
                                 .toString())
                 .body(body);
+    }
+
+    /** Lists namespace prefixes registered in ACS 26.3+. */
+    @GetMapping("/namespaces")
+    public JsonNode namespaces() {
+        return alfresco.namespaces().listRaw();
     }
 
     @GetMapping("/search")

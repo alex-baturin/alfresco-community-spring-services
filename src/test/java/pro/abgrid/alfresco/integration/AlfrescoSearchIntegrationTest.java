@@ -60,6 +60,16 @@ class AlfrescoSearchIntegrationTest extends AlfrescoIntegrationTestBase {
         }
     }
 
+    @Test
+    void cursorRequestDoesNotMixSkipCount() {
+        var first = search.request(new SearchCriteria().nodeType("cm:content").size(25).searchAfter(""));
+        assertThat(first.getPaging().getSearchAfterToken()).isEmpty();
+        assertThat(first.getPaging().getSkipCount()).isNull();
+        var next = search.request(new SearchCriteria().nodeType("cm:content").size(25).searchAfter("opaque-cursor"));
+        assertThat(next.getPaging().getSearchAfterToken()).isEqualTo("opaque-cursor");
+        assertThat(next.getPaging().getSkipCount()).isNull();
+    }
+
     @SpringBootApplication
     @ComponentScan(basePackages = "pro.abgrid.alfresco")
     static class TestApp {}

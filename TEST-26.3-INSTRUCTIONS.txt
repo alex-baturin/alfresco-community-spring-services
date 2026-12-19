@@ -1,0 +1,24 @@
+Alfresco Community 26.3 — live API integration tests
+
+Apply this ZIP into the project ROOT (over the previously supplied 26.3 API patch).
+Only two new Java test classes are added. No existing files modified or deleted.
+
+PowerShell, with Alfresco containers running:
+  $env:ALFRESCO_TEST_URL="http://localhost:8082"
+  $env:ALFRESCO_TEST_USERNAME="admin"
+  $env:ALFRESCO_TEST_PASSWORD="admin"
+  mvn clean test
+
+Or run only the new tests:
+  mvn '-Dtest=AlfrescoNamespace26_3IntegrationTest,AlfrescoCursor26_3IntegrationTest' test
+
+Expected outcomes:
+- Namespace test PASS: live endpoint responds with a non-empty JSON structure.
+- Cursor test PASS: server supplies a nextSearchAfterToken and returns a distinct second page.
+- Cursor test FAIL with diagnostic: HTTP rejection or missing cursor despite more results.
+  This is important evidence of missing Community support, not necessarily a library defect.
+- Cursor test SKIPPED: insufficient records (only one page); add test folders and rerun.
+- Both SKIPPED: ALFRESCO_TEST_URL not set. A build exit code 0 alone is not proof of API support.
+
+Note: built against the source archive plus alfresco-community-26.3-api-patch.zip.
+No runtime test against your Docker instance is possible here.

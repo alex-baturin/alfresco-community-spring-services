@@ -181,7 +181,14 @@ public class AlfrescoSearchService {
         }
 
         RequestPagination paging = new RequestPagination();
-        paging.setSkipCount(criteria.page() * criteria.size());
+        if (criteria.searchAfterToken() != null) {
+            if (criteria.page() != 0) {
+                throw new IllegalArgumentException("Cursor paging cannot be combined with a non-zero page/skipCount");
+            }
+            paging.setSearchAfterToken(criteria.searchAfterToken());
+        } else {
+            paging.setSkipCount(Math.multiplyExact(criteria.page(), criteria.size()));
+        }
         paging.setMaxItems(criteria.size());
 
         SearchRequest request = new SearchRequest();

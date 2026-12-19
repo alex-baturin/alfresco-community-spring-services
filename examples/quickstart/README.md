@@ -1,12 +1,12 @@
 # alfresco-community-spring-services quickstart
 
-Runnable Spring Boot 4.1 / Java 21 consumer application for `alfresco-community-spring-services:1.0.0`.
+Runnable Spring Boot 4.1 / Java 21 consumer application for `alfresco-community-spring-services:1.1.0`.
 
 The example deliberately uses only the **high-level API** (`AlfrescoClient`) in application code. It does not inject the generated `*Api` HTTP interfaces directly.
 
 ## 1. Install the library locally
 
-Until `alfresco-community-spring-services` is published to a Maven repository, install it from the repository root:
+For a locally built release (including before 1.1.0 is published to a Maven repository), install it from the repository root:
 
 ```bash
 mvn clean install
@@ -153,3 +153,17 @@ curl "http://localhost:8092/actuator/health"
 ```
 
 The `alfresco` contributor performs a real Discovery request to the configured repository. Disable it with `ALFRESCO_HEALTH_ENABLED=false`.
+
+## ACS 26.3 namespace prefixes (new in library 1.1.0)
+
+```powershell
+curl.exe "http://localhost:8092/api/alfresco/namespaces"
+```
+
+The controller calls `alfresco.namespaces().listRaw()`. The response is the original Alfresco JSON (including `list.entries[*].entry.prefixUriMap`), not a newly invented DTO. Requires an ACS instance that implements `/namespace-prefix` (tested against Community 26.3.0).
+
+## Search pagination compatibility / Совместимость пагинации
+
+The existing `/api/alfresco/search?q=...&page=0&size=20` endpoint uses standard offset pagination. Optional cursor methods exist in library 1.1.0, but **the tested Community 26.3 deployment did not return `nextSearchAfterToken`**. Do not treat a skipped cursor integration test as proof that cursors work.
+
+Существующий `/api/alfresco/search` использует обычную постраничную навигацию; курсорный поиск в проверенном Community 26.3 **не подтверждён**.

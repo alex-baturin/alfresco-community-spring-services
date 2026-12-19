@@ -58,6 +58,24 @@ public record SearchResultPage(
      * @return RU: результат, описанный выше. EN: result described above.
      */
 
+    /** Opaque cursor provided by Alfresco, or null if unavailable. */
+    public String nextSearchAfterToken() {
+        return pagination == null ? null : pagination.getNextSearchAfterToken();
+    }
+
+    /**
+     * RU: Признак наличия курсора продолжения в конкретном ответе Alfresco.
+     *     Не гарантирует поддержку курсорной пагинации сервером без проверки следующей страницы.
+     * EN: Whether this particular Alfresco response contains a continuation cursor.
+     *     Server support is not confirmed until the next page is fetched successfully.
+     *
+     * @return true when the response contains a non-blank continuation token
+     */
+    public boolean hasNextSearchAfterToken() {
+        String token = nextSearchAfterToken();
+        return token != null && !token.isBlank();
+    }
+
     public boolean hasMoreItems() {
         return pagination != null && Boolean.TRUE.equals(pagination.getHasMoreItems());
     }

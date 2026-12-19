@@ -1,0 +1,24 @@
+# Alfresco Community 26.3 compatibility additions
+
+- `AlfrescoClient.namespaces().listRaw()` calls `GET /namespace-prefix` in the core API group, returning raw Jackson `JsonNode`. The response structure must be captured from a live Community 26.3 instance before defining a typed DTO.
+- `SearchCriteria.searchAfter("")` enables optional cursor mode; `SearchResultPage.nextSearchAfterToken()` reads the server cursor. Cursor mode omits `skipCount`, cannot use non-zero `.page()`, and does not change legacy offset pagination.
+- **Important:** Search API upstream Swagger notes cursor paging may be Enterprise-only, while 26.3 Community release notes describe it as an addition. Do not promise support in Community without a successful integration test on the target deployment.
+- Multi-value `d:noderef`, read-only discovery, audit policy and folder rule adjustments are server behavior/configuration; add dedicated live integration tests when these features are required.
+- No official Swagger YAML files have been overwritten; retain `swagger/VERIFIED-CORRECTIONS.md`.
+- No live Docker integration tests have been executed in this environment.
+
+## Live validation on Community 26.3.0 (2026-12-19)
+
+- Namespace Prefixes API returned namespace mappings successfully.
+- Search with `searchAfter("")`, page size 1: the server reported `hasMoreItems=true` but did **not** return `nextSearchAfterToken`. Cursor continuation is therefore **not confirmed/available in this tested deployment**. This observation does not establish a universal limitation across every deployment.
+- `SearchResultPage.hasNextSearchAfterToken()` reports whether the *current response* carries a usable continuation token. This is not a server-wide capability flag.
+- Live cursor integration test now marks the unsupported/inconclusive case **skipped** with an explicit diagnostic; a server error, or a token that produces a broken/repeated next page, still **fails** the test. Skipped must not be interpreted as cursor support.
+- Continue using `skipCount/maxItems` for Community unless cursor mode has been proven on the actual deployment.
+
+## Русский — результаты проверки 26.3
+
+- `AlfrescoNamespaceService.listRaw()` подтвердил получение JSON-словаря префиксов, в том числе `cm`, `sys`, `st`.
+- Обычный поиск продолжает работать. При запросе курсора сервер вернул `hasMoreItems=true`, но не предоставил `nextSearchAfterToken`.
+- Тест пропущен **только** при отсутствии токена: это не означает поддержку функциональности. При ошибках сервера либо неправильном продолжении курсора тест падает.
+- Swagger-исправления, сделанные и проверенные для 26.2, сохранены отдельно в `swagger/VERIFIED-CORRECTIONS.md`.
+- Не подменяйте характеристики Community возможностями Enterprise без живой проверки.

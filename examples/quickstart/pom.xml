@@ -13,13 +13,13 @@
 
     <groupId>pro.abgrid.examples</groupId>
     <artifactId>alfresco-community-spring-services-quickstart</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <name>alfresco-community-spring-services-quickstart</name>
     <description>Runnable Spring Boot example for alfresco-community-spring-services</description>
 
     <properties>
         <java.version>21</java.version>
-        <alfresco-community-spring-services.version>1.0.0</alfresco-community-spring-services.version>
+        <alfresco-community-spring-services.version>1.1.0</alfresco-community-spring-services.version>
     </properties>
 
     <dependencies>

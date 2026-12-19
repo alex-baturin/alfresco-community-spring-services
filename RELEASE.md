@@ -1,3 +1,22 @@
+# Release 1.1.0 / Релиз 1.1.0
+
+**RU:** Релиз добавляет Namespace Prefixes API (ACS 26.3), опциональную модель курсорной пагинации с проверкой токена и два интеграционных теста. Проверка 19.12.2026: 25 тестов, 24 успешно, 1 пропущен (курсор не предоставлен Community 26.3). Подтверждена совместимость в объёме тестов; поддержка курсора НЕ заявлена. Выпуск 1.0.0 уже опубликован, поэтому его Maven-координаты не переиспользуются. Для новой версии используйте `pro.abgrid:alfresco-community-spring-services:1.1.0`.
+
+**EN:** Release 1.1.0 adds the ACS 26.3 Namespace Prefixes API, optional search cursor models with token checks, and live integration tests. On Dec 19, 2026: 25 tests, 24 passed, 1 skipped because the tested Community deployment did not supply a continuation cursor. Cursor support is NOT claimed. Keep published 1.0.0 immutable; use `pro.abgrid:alfresco-community-spring-services:1.1.0` for this release.
+
+Release verification (requires a running ACS instance and `ALFRESCO_TEST_*` environment variables for live tests):
+
+```bash
+mvn clean verify
+mvn clean install
+cd examples/quickstart
+mvn test
+```
+
+The quickstart depends on the **1.1.0 library**, so install the root project before testing the consumer. Publish GitHub release artifacts only after verifying these commands; `verify`/`install` do not publish to Maven Central. The current `docker/community-compose-tested.yaml` and `docker/community-compose-26.3.yaml` use ACS 26.3 images. The original 26.2 baseline remains in `docker/backup/community-compose-tested.yaml`.
+
+---
+
 # Release preparation / Подготовка релиза
 
 ## RU

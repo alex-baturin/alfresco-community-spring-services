@@ -1,0 +1,23 @@
+Alfresco Community 26.3 — corrective patch after live cursor test
+
+Changed files (relative to project root):
+- src/main/java/pro/abgrid/alfresco/model/search/SearchResultPage.java
+  Added hasNextSearchAfterToken() to explicitly inspect whether current response provides a cursor.
+- src/test/java/pro/abgrid/alfresco/integration/AlfrescoCursor26_3IntegrationTest.java
+  Missing cursor now aborts as SKIPPED with explicit diagnostic, not FAILURE.
+  HTTP errors and invalid/non-advancing continuation still fail.
+- COMPATIBILITY-26.3.md
+  Recorded live test findings and limitation.
+
+No deleted files. Extract ZIP to project root preserving folders, overwriting these files.
+
+Run in PowerShell (with env variables already configured):
+  mvn '-Dtest=AlfrescoNamespace26_3IntegrationTest,AlfrescoCursor26_3IntegrationTest' test
+  mvn clean test
+
+Expected on the currently tested Community instance:
+  Namespace: 1 test passed
+  Cursor: 1 test skipped (no nextSearchAfterToken)
+  Build success if all other tests pass.
+
+NOTE: No Maven compiler is available in this execution environment; cannot run live tests here.

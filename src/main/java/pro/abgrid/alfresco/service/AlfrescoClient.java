@@ -11,6 +11,7 @@ import pro.abgrid.alfresco.service.favorite.AlfrescoFavoriteService;
 import pro.abgrid.alfresco.service.group.AlfrescoGroupService;
 import pro.abgrid.alfresco.service.image.AlfrescoImageService;
 import pro.abgrid.alfresco.service.metadata.AlfrescoMetadataService;
+import pro.abgrid.alfresco.service.metadata.AlfrescoNamespaceService;
 import pro.abgrid.alfresco.service.permission.AlfrescoPermissionService;
 import pro.abgrid.alfresco.service.preference.AlfrescoPreferenceService;
 import pro.abgrid.alfresco.service.query.AlfrescoQueryService;
@@ -37,6 +38,7 @@ public class AlfrescoClient {
     private final AlfrescoTransformationService transformations;
     private final AlfrescoRenditionService renditions;
     private final AlfrescoMetadataService metadata;
+    private final AlfrescoNamespaceService namespaces;
     private final AlfrescoVersionService versions;
     private final AlfrescoPermissionService permissions;
     private final AlfrescoUserService users;
@@ -90,7 +92,7 @@ public class AlfrescoClient {
     public AlfrescoClient(
             AlfrescoContentService content, AlfrescoSearchService search,
             AlfrescoTransformationService transformations, AlfrescoRenditionService renditions,
-            AlfrescoMetadataService metadata, AlfrescoVersionService versions,
+            AlfrescoMetadataService metadata, AlfrescoNamespaceService namespaces, AlfrescoVersionService versions,
             AlfrescoPermissionService permissions, AlfrescoUserService users,
             AlfrescoGroupService groups, AlfrescoSiteService sites, AlfrescoTagService tags,
             AlfrescoCommentService comments, AlfrescoRatingService ratings,
@@ -101,7 +103,7 @@ public class AlfrescoClient {
             AlfrescoActivityService activities, AlfrescoPreferenceService preferences,
             AlfrescoImageService images) {
         this.content=content; this.search=search; this.transformations=transformations; this.renditions=renditions;
-        this.metadata=metadata; this.versions=versions; this.permissions=permissions; this.users=users;
+        this.metadata=metadata; this.namespaces=namespaces; this.versions=versions; this.permissions=permissions; this.users=users;
         this.groups=groups; this.sites=sites; this.tags=tags; this.comments=comments; this.ratings=ratings;
         this.favorites=favorites; this.sharedLinks=sharedLinks; this.downloads=downloads; this.trash=trash;
         this.associations=associations; this.categories=categories; this.queries=queries; this.audit=audit;
@@ -127,6 +129,9 @@ public class AlfrescoClient {
      * @return RU: соответствующий Spring-сервис. EN: corresponding Spring service.
      */
     public AlfrescoSearchService search() { return search; }
+
+    /** Namespace registry introduced in Alfresco Community 26.3. */
+    public AlfrescoNamespaceService namespaces() { return namespaces; }
 
     /**
      * <p><strong>RU:</strong> Возвращает high-level сервис для работы с трансформациями Alfresco.</p>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — Alfresco Community 26.3 compatibility (2026-12-19)
+
+- Preserves the published 1.0.0 API and the verified Swagger corrections from ACS 26.2.
+- Adds `AlfrescoClient.namespaces().listRaw()` backed by the new namespace-prefix REST endpoint; live-verified on ACS Community 26.3.0.
+- Adds opt-in cursor fields and cursor-availability inspection to typed search; default offset pagination remains unchanged.
+- Community 26.3 returned `hasMoreItems=true` without a continuation token; the live cursor test is skipped with a diagnostic. **Cursor support is not confirmed or advertised for this deployment.**
+- Live verification reported 25 tests, 24 passed, 0 failed/errors, 1 skipped (2026-12-19).
+- Updates both RU/EN README sections, runnable quickstart documentation/endpoint, release notes, Maven library and consumer coordinates, and generation manifest to 1.1.0.
+- Updates the active Docker Compose file to ACS 26.3 and retains the ACS 26.2 baseline under `docker/backup/`; also supplies a named ACS 26.3 snapshot.
+
 ## 1.0.0 — First public release
 
 ### Project identity and compatibility

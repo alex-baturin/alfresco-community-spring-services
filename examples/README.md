@@ -6,6 +6,8 @@ A runnable Spring Boot 4.1 / Java 21 application that consumes `alfresco-communi
 
 It demonstrates:
 
+- ACS 26.3 namespace-prefix lookup through the high-level `AlfrescoClient.namespaces()` facade;
+
 - `AlfrescoClient` as the single high-level facade;
 - multipart document upload through `AlfrescoContentService.upload(UploadRequest)`;
 - node retrieval;
