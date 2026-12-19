@@ -52,13 +52,12 @@ public record SearchResultPage(
                 : entries.size();
     }
 
-        /**
-     * <p><strong>RU:</strong> Показывает, сообщил ли Alfresco о наличии следующей страницы.</p>
-     * <p><strong>EN:</strong> Reports whether Alfresco indicated that another result page exists.</p>
-     * @return RU: результат, описанный выше. EN: result described above.
+    /**
+     * RU: Возвращает токен продолжения из ответа Alfresco, если он доступен.
+     * EN: Returns the continuation token supplied by Alfresco, if available.
+     *
+     * @return RU: токен или null. EN: token or null.
      */
-
-    /** Opaque cursor provided by Alfresco, or null if unavailable. */
     public String nextSearchAfterToken() {
         return pagination == null ? null : pagination.getNextSearchAfterToken();
     }
@@ -76,6 +75,12 @@ public record SearchResultPage(
         return token != null && !token.isBlank();
     }
 
+    /**
+     * RU: Проверяет, сообщил ли Alfresco о наличии следующих результатов.
+     * EN: Checks whether Alfresco reports more available results.
+     *
+     * @return RU: true при наличии следующей страницы. EN: true if more results exist.
+     */
     public boolean hasMoreItems() {
         return pagination != null && Boolean.TRUE.equals(pagination.getHasMoreItems());
     }

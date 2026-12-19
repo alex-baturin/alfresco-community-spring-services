@@ -29,7 +29,20 @@ public class RequestPagination {
     /** Opaque deep paging cursor (Alfresco 26.3+); empty string starts cursor paging. */
     private String searchAfterToken;
 
+    /**
+     * RU: Возвращает курсор запроса, если задан курсорный режим.
+     * EN: Returns the request cursor, when cursor paging is selected.
+     *
+     * @return RU: курсор или null. EN: cursor or null.
+     */
     public String getSearchAfterToken() { return searchAfterToken; }
+
+    /**
+     * RU: Задаёт курсор запроса; поддержка зависит от сервера Alfresco.
+     * EN: Sets the request cursor; support depends on the Alfresco server.
+     *
+     * @param searchAfterToken RU: курсор или null. EN: cursor or null.
+     */
     public void setSearchAfterToken(String searchAfterToken) { this.searchAfterToken = searchAfterToken; }
 
     /**

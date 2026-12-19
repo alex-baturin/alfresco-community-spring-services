@@ -9,8 +9,19 @@ import tools.jackson.databind.JsonNode;
 public class AlfrescoNamespaceService {
     private final NamespacePrefixesApi api;
 
+    /**
+     * RU: Создаёт сервис доступа к реестру пространств имён.
+     * EN: Creates a namespace registry service.
+     *
+     * @param api RU: REST API пространств имён. EN: namespace registry REST API.
+     */
     public AlfrescoNamespaceService(NamespacePrefixesApi api) { this.api = api; }
 
-    /** Returns the original JSON until the response schema is verified against a live 26.3 repository. */
+    /**
+     * RU: Возвращает исходный JSON со списком зарегистрированных префиксов.
+     * EN: Returns the original JSON containing registered namespace prefixes.
+     *
+     * @return RU: JSON-ответ Alfresco. EN: unmodified Alfresco JSON response.
+     */
     public JsonNode listRaw() { return api.getNamespacePrefixes(); }
 }

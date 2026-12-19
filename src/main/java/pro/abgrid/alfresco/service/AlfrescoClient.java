@@ -67,6 +67,7 @@ public class AlfrescoClient {
      * @param search RU: зависимость `search`, используемая сервисом для выполнения операций Alfresco. EN: `search` dependency used by the service to perform Alfresco operations.
      * @param transformations RU: зависимость `transformations`, используемая сервисом для выполнения операций Alfresco. EN: `transformations` dependency used by the service to perform Alfresco operations.
      * @param renditions RU: зависимость `renditions`, используемая сервисом для выполнения операций Alfresco. EN: `renditions` dependency used by the service to perform Alfresco operations.
+     * @param namespaces RU: сервис получения префиксов пространств имён. EN: namespace prefix registry service.
      * @param metadata RU: зависимость `metadata`, используемая сервисом для выполнения операций Alfresco. EN: `metadata` dependency used by the service to perform Alfresco operations.
      * @param versions RU: зависимость `versions`, используемая сервисом для выполнения операций Alfresco. EN: `versions` dependency used by the service to perform Alfresco operations.
      * @param permissions RU: зависимость `permissions`, используемая сервисом для выполнения операций Alfresco. EN: `permissions` dependency used by the service to perform Alfresco operations.
@@ -130,7 +131,12 @@ public class AlfrescoClient {
      */
     public AlfrescoSearchService search() { return search; }
 
-    /** Namespace registry introduced in Alfresco Community 26.3. */
+    /**
+     * RU: Возвращает сервис зарегистрированных пространств имён Alfresco (ACS 26.3+).
+     * EN: Returns the Alfresco namespace registry service (ACS 26.3+).
+     *
+     * @return RU: сервис пространств имён. EN: namespace registry service.
+     */
     public AlfrescoNamespaceService namespaces() { return namespaces; }
 
     /**

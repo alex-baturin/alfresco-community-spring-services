@@ -59,7 +59,20 @@ public class Pagination {
     /** Opaque cursor for the following result page; null when absent. */
     private String nextSearchAfterToken;
 
+    /**
+     * RU: Возвращает токен продолжения, если сервер его предоставил.
+     * EN: Returns the continuation token, when provided by the server.
+     *
+     * @return RU: токен или null. EN: token or null.
+     */
     public String getNextSearchAfterToken() { return nextSearchAfterToken; }
+
+    /**
+     * RU: Устанавливает токен продолжения из ответа сервера.
+     * EN: Sets the continuation token from the server response.
+     *
+     * @param token RU: токен продолжения или null. EN: continuation token or null.
+     */
     public void setNextSearchAfterToken(String token) { this.nextSearchAfterToken = token; }
 
     /**

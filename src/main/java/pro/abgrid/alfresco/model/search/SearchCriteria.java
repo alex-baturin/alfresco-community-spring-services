@@ -96,10 +96,21 @@ public final class SearchCriteria {
 
     public int size() { return size == null ? 20 : Math.max(1, size); }
 
-    /** Cursor: null for legacy offset paging; empty string for first cursor page. */
+    /**
+     * RU: Возвращает курсор поиска; null означает обычную постраничную навигацию.
+     * EN: Returns the search cursor; null means offset-based paging.
+     *
+     * @return RU: курсор или null. EN: cursor or null.
+     */
     public String searchAfterToken() { return searchAfterToken; }
 
-    /** Enables cursor paging; use empty string for the first page (26.3+). */
+    /**
+     * RU: Выбирает курсорный режим поиска, если он поддерживается сервером.
+     * EN: Selects cursor-based search paging if the server supports it.
+     *
+     * @param token RU: курсор (пустая строка для первой страницы). EN: cursor (empty for first page).
+     * @return RU: текущие критерии поиска. EN: these search criteria.
+     */
     public SearchCriteria searchAfter(String token) {
         this.searchAfterToken = java.util.Objects.requireNonNull(token, "token");
         return this;

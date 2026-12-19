@@ -1,23 +1,14 @@
-Alfresco Community 26.3 — corrective patch after live cursor test
+Javadoc fix for Alfresco Community Spring Services 1.1.0
 
-Changed files (relative to project root):
-- src/main/java/pro/abgrid/alfresco/model/search/SearchResultPage.java
-  Added hasNextSearchAfterToken() to explicitly inspect whether current response provides a cursor.
-- src/test/java/pro/abgrid/alfresco/integration/AlfrescoCursor26_3IntegrationTest.java
-  Missing cursor now aborts as SKIPPED with explicit diagnostic, not FAILURE.
-  HTTP errors and invalid/non-advancing continuation still fail.
-- COMPATIBILITY-26.3.md
-  Recorded live test findings and limitation.
+Причина: maven-javadoc-plugin:3.12.0:jar завершает сборку из-за 14 предупреждений Javadoc новых методов, добавленных для Alfresco 26.3.
 
-No deleted files. Extract ZIP to project root preserving folders, overwriting these files.
+Исправлено:
+- документация нового параметра конструктора AlfrescoClient;
+- @return для namespaces(), listRaw(), getNamespacePrefixes(), searchAfterToken(), searchAfter(), nextSearchAfterToken();
+- @param для searchAfter() и сеттеров токенов;
+- Javadoc для конструктора AlfrescoNamespaceService, геттеров/сеттеров Pagination и RequestPagination, hasMoreItems().
+- Исправлен оторванный от метода комментарий в SearchResultPage.
 
-Run in PowerShell (with env variables already configured):
-  mvn '-Dtest=AlfrescoNamespace26_3IntegrationTest,AlfrescoCursor26_3IntegrationTest' test
-  mvn clean test
-
-Expected on the currently tested Community instance:
-  Namespace: 1 test passed
-  Cursor: 1 test skipped (no nextSearchAfterToken)
-  Build success if all other tests pass.
-
-NOTE: No Maven compiler is available in this execution environment; cannot run live tests here.
+Изменены только JavaDoc комментарии; сигнатуры и логика Java неизменны. Удалений нет.
+Применить ZIP в корне проекта поверх уже установленного релизного патча 1.1.0.
+Запуск: mvn clean install
