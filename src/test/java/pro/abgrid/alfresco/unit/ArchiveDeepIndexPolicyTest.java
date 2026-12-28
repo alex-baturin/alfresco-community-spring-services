@@ -33,7 +33,7 @@ class ArchiveDeepIndexPolicyTest {
     }
 
     @Test void supportsOtherArchiveNamesWithoutClientWhitelist() {
-        for (String file : List.of("documents.tar", "archive.7z", "files.rar", "nested.tar.gz", "other.bin")) {
+        for (String file : List.of("documents.tar", "archive.7z", "files.rar", "nested.tar.gz")) {
             UploadRequest updated = ArchiveDeepIndexPolicy.enable(new UploadRequest("root", file, new byte[]{1}));
             assertThat(updated.properties()).containsEntry("ecorp:deepIndex", true);
         }

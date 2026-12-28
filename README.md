@@ -1,5 +1,3 @@
-**1.3.0 ARCHIVE UPDATE:** The client does not restrict filenames by `.zip`; `deepIndex=true` requests nested extraction through the matching ECorp-patched Repository. The configured Transform Core determines which archive formats actually work. ZIP/PDF is validated; other formats are not yet certified. Do not enable on unrelated files.
-
 <a id="russian-version"></a>
 
 # Alfresco Community Spring Services 1.2.0
@@ -10,7 +8,7 @@ Spring Boot 4.1 / Java 21, построенный поверх сгенерир�
 
 > **Русская версия** · [English version ↓](#english-version)
 
-## Новое в 1.2.0: выборочная индексация ZIP (только модифицированный Alfresco)
+## Новое в 1.2.0: выборочная глубокая индексация архивов (только модифицированный Alfresco)
 
 **Важно:** глубокая индексация архивов **НЕ является стандартной функцией Alfresco Community 26.3**. Она работает только с отдельно модифицированным сервером **ECorp Alfresco 26.3.0.128**, в котором изменён `NodeContentGet` и зарегистрирована модель с аспектом `ecorp:deepIndexable` и свойством `ecorp:deepIndex`. Обычные операции библиотеки сохраняют совместимость со штатным ACS. Сам клиент не извлекает текст и не индексирует архив: он только добавляет метаданные при создании документа.
 
@@ -636,7 +634,7 @@ High-level Spring Boot 4.1 / Java 21 integration layer for Alfresco
 Community Edition, built on top of the generated typed Alfresco REST
 client.
 
-## New in 1.3.0: selective archive deep indexing (patched Alfresco only)
+## New in 1.2.0: selective archive deep indexing (patched Alfresco only)
 
 **Important:** Deep indexing of archive contents is **NOT supported by stock Alfresco Community 26.3** through this library. This opt-in API requires the separately **ECorp-patched Alfresco Repository 26.3.0.128**, its modified `NodeContentGet`, and the custom `ecorp:deepIndexable` aspect / `ecorp:deepIndex` boolean property. The client only sets upload metadata; content extraction and indexing remain server-side.
 

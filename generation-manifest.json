@@ -27,7 +27,7 @@
   "targetJava": "21",
   "targetSpringBoot": "4.1.0",
   "springHttpClient": "RestClient + HTTP Service Clients (@ImportHttpServices)",
-  "artifactVersion": "1.3.0",
+  "artifactVersion": "1.2.0",
   "groupId": "pro.abgrid",
   "artifactId": "alfresco-community-spring-services"
 }
