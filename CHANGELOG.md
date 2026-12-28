@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0 — archive-format-neutral deep indexing (2026-12-28)
+
+- Renamed `ZipDeepIndexPolicy` to `ArchiveDeepIndexPolicy`, removed the `.zip` filename restriction, and retained `upload(request, boolean deepIndex)` for in-memory and streaming uploads. Existing `upload(request)` methods are unaffected.
+- Metadata remains `ecorp:deepIndexable` / `ecorp:deepIndex`, set atomically at upload; actual archive-format support is determined by the ECorp-patched Repository and its configured Transform Core, not by a client-side whitelist.
+- Requires the matching **ECorp archive-aware patched ACS 26.3.0.128**. Stock Alfresco does **not** implement this per-node deep-index behavior. ZIP+embedded-PDF verified; other archives require per-format acceptance tests.
+- Renamed the policy tests, and documented the format-support and compatibility limits.
+
+
+## 1.2.0 — ECorp selective ZIP deep indexing API (2026-12-28)
+
+- Added `upload(request, boolean deepIndex)` overloads for both byte-array and streaming uploads in `AlfrescoContentService` and `AlfrescoDocumentService`; existing one-argument methods remain unchanged.
+- `deepIndex=true` attaches `ecorp:deepIndexable` and `ecorp:deepIndex=true` during the original multipart upload, preserving existing aspects, properties and upload flags. Only `.zip` filenames are accepted for opt-in uploads.
+- Requires a **separately patched ECorp Alfresco Repository 26.3.0.128** (`NodeContentGet` modification and registered custom model). This feature **does not work with stock Alfresco**; normal client features remain compatible.
+- Added policy unit tests and updated quickstart with an optional `deepIndex` upload parameter; documentation updated in RU/EN.
+- Mode changes after creation / reindexing / index cleanup are outside this release; the ECorp application should treat the flag as immutable.
+- Build and tests are not claimed as executed against a live Alfresco instance in this delivery.
+
+
 ## 1.1.0 — Alfresco Community 26.3 compatibility (2026-12-19)
 
 - Preserves the published 1.0.0 API and the verified Swagger corrections from ACS 26.2.

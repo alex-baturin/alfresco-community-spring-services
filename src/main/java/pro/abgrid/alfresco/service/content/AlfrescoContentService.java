@@ -8,6 +8,7 @@ import pro.abgrid.alfresco.dto.core.*;
 import pro.abgrid.alfresco.model.ContentResource;
 import pro.abgrid.alfresco.model.UploadRequest;
 import pro.abgrid.alfresco.model.StreamingUploadRequest;
+import pro.abgrid.alfresco.model.ArchiveDeepIndexPolicy;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpEntity;
@@ -144,6 +145,31 @@ public class AlfrescoContentService {
                 request.parentId(), request.filename(), request.content(), request.nodeType(),
                 request.aspects(), request.properties(), request.autoRename(),
                 request.majorVersion(), request.versioningEnabled(), true);
+    }
+
+    /**
+     * RU: При {@code deepIndex=true} создаёт документ с аспектом и свойством ECorp в одном запросе.
+     * EN: When {@code deepIndex=true}, uploads the document with the ECorp aspect and property in the same request.
+     * Requires the ECorp-patched Alfresco Repository; standard ACS does not deeply index ZIP content.
+     *
+     * @param request RU: исходный запрос. EN: original upload request.
+     * @param deepIndex RU: включить глубокую индексацию архива. EN: enable deep archive indexing.
+     * @return RU: созданный узел. EN: created node.
+     */
+    public NodeEntry upload(UploadRequest request, boolean deepIndex) {
+        return upload(deepIndex ? ArchiveDeepIndexPolicy.enable(request) : request);
+    }
+
+    /**
+     * RU: Потоковая загрузка ZIP с опциональной глубокой индексацией при создании.
+     * EN: Streaming ZIP upload with optional deep indexing set at creation.
+     *
+     * @param request RU: исходный запрос. EN: original upload request.
+     * @param deepIndex RU: включить глубокую индексацию архива. EN: enable deep archive indexing.
+     * @return RU: созданный узел. EN: created node.
+     */
+    public NodeEntry upload(StreamingUploadRequest request, boolean deepIndex) {
+        return upload(deepIndex ? ArchiveDeepIndexPolicy.enable(request) : request);
     }
 
     private NodeEntry uploadResource(

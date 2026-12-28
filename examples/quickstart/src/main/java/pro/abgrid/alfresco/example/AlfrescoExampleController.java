@@ -40,6 +40,7 @@ public class AlfrescoExampleController {
             @RequestParam String parentId,
             @RequestPart("file") MultipartFile file,
             @RequestParam(defaultValue = "true") boolean autoRename,
+            @RequestParam(defaultValue = "false") boolean deepIndex,
             @RequestParam(required = false) String title,
             @RequestParam(required = false) String description) throws IOException {
 
@@ -55,7 +56,7 @@ public class AlfrescoExampleController {
                 true
         );
 
-        NodeEntry created = alfresco.content().upload(request);
+        NodeEntry created = alfresco.content().upload(request, deepIndex);
         Node node = created.getEntry();
 
         return new UploadedDocument(

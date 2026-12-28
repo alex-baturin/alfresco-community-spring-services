@@ -1,3 +1,23 @@
+# 1.3.0 — archive-aware opt-in indexing
+
+**RU:** Поддержка `deepIndex=true` расширена на архивы без ограничения `.zip` в клиентской библиотеке. Новый универсальный класс `ArchiveDeepIndexPolicy`. Для реального извлечения содержимого нужен **соответствующий модифицированный Alfresco Community Repository 26.3.0.128** и трансформер, поддерживающий конкретный формат архива и `includeContents`. Штатный Alfresco не обеспечивает такую настройку на уровне одного документа. Проверено на ZIP с вложенным PDF; другие форматы требуют тестирования. Старые сигнатуры загрузки сохранены.
+
+**EN:** `deepIndex=true` no longer enforces `.zip` extensions client-side. The policy class is now `ArchiveDeepIndexPolicy`. Actual extraction requires the **matching ECorp-patched Alfresco Community Repository 26.3.0.128** and transform support for the specific archive format and `includeContents`. Stock Alfresco does not implement this per-document policy. ZIP with embedded PDF is verified; other archives require validation. Existing upload signatures remain intact.
+
+# Release 1.2.0 / Релиз 1.2.0
+
+**RU:** Добавлена выборочная глубокая индексация архивов через `upload(request, true)` для обычной и потоковой загрузки. Клиент атомарно передаёт `ecorp:deepIndexable` и `ecorp:deepIndex=true` при создании ZIP. **Только для модифицированного ECorp Alfresco Repository 26.3.0.128 с зарегистрированной моделью; штатный ACS эту функцию не предоставляет.** Старый API сохранён. Полные сведения — README и CHANGELOG. Тесты этого релиза против живого ACS в данном окружении не выполнялись.
+
+**EN:** Adds opt-in archive deep indexing via `upload(request, true)` for byte-array and streaming uploads. The client submits `ecorp:deepIndexable` and `ecorp:deepIndex=true` during node creation. **Requires ECorp-patched Alfresco Repository 26.3.0.128 plus its custom content model; not a stock ACS feature.** Existing API remains compatible. See README and CHANGELOG. Live ACS tests have not been run for this release in the current environment.
+
+## Build / Сборка
+
+Run `mvn clean verify` at repository root, followed by `mvn clean test` in `examples/quickstart` after installing the library with `mvn clean install`. Verify actual upload and ZIP searches against the patched Alfresco before publishing.
+
+---
+
+## Previous release / Предыдущий релиз
+
 # Release 1.1.0 / Релиз 1.1.0
 
 **RU:** Релиз добавляет Namespace Prefixes API (ACS 26.3), опциональную модель курсорной пагинации с проверкой токена и два интеграционных теста. Проверка 19.12.2026: 25 тестов, 24 успешно, 1 пропущен (курсор не предоставлен Community 26.3). Подтверждена совместимость в объёме тестов; поддержка курсора НЕ заявлена. Выпуск 1.0.0 уже опубликован, поэтому его Maven-координаты не переиспользуются. Для новой версии используйте `pro.abgrid:alfresco-community-spring-services:1.1.0`.

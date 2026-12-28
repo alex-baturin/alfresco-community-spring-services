@@ -1,12 +1,12 @@
 # alfresco-community-spring-services quickstart
 
-Runnable Spring Boot 4.1 / Java 21 consumer application for `alfresco-community-spring-services:1.1.0`.
+Runnable Spring Boot 4.1 / Java 21 consumer application for `alfresco-community-spring-services:1.2.0`.
 
 The example deliberately uses only the **high-level API** (`AlfrescoClient`) in application code. It does not inject the generated `*Api` HTTP interfaces directly.
 
 ## 1. Install the library locally
 
-For a locally built release (including before 1.1.0 is published to a Maven repository), install it from the repository root:
+For a locally built release (including before 1.2.0 is published to a Maven repository), install it from the repository root:
 
 ```bash
 mvn clean install
@@ -176,3 +176,15 @@ The original `/namespaces` route calls `alfresco.namespaces().listRaw()`. The re
 The existing `/api/alfresco/search?q=...&page=0&size=20` endpoint uses standard offset pagination. Optional cursor methods exist in library 1.1.0, but **the tested Community 26.3 deployment did not return `nextSearchAfterToken`**. Do not treat a skipped cursor integration test as proof that cursors work.
 
 Существующий `/api/alfresco/search` использует обычную постраничную навигацию; курсорный поиск в проверенном Community 26.3 **не подтверждён**.
+
+## Optional ECorp archive deep indexing (patched Alfresco only)
+
+The upload endpoint accepts optional multipart form field `deepIndex=true` for an archive supported by the configured transform engine. It passes the flag to `alfresco.content().upload(request, deepIndex)`; the default is `false`. Requires ECorp-patched Alfresco Repository 26.3 with the custom model registered; it is **not a stock Alfresco feature**.
+
+Example (Windows CMD):
+
+```cmd
+curl.exe -u admin:YOUR_PASSWORD -F "parentId=-my-" -F "file=@C:\temp\archive.zip" -F "deepIndex=true" http://localhost:8092/api/alfresco/documents
+```
+
+The endpoint is `/api/alfresco/documents` in this quickstart.

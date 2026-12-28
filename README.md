@@ -1,12 +1,35 @@
+**1.3.0 ARCHIVE UPDATE:** The client does not restrict filenames by `.zip`; `deepIndex=true` requests nested extraction through the matching ECorp-patched Repository. The configured Transform Core determines which archive formats actually work. ZIP/PDF is validated; other formats are not yet certified. Do not enable on unrelated files.
+
 <a id="russian-version"></a>
 
-# Alfresco Community Spring Services 1.1.0
+# Alfresco Community Spring Services 1.2.0
 
 Высокоуровневый интеграционный слой для Alfresco Community Edition на
 Spring Boot 4.1 / Java 21, построенный поверх сгенерированного
 типизированного REST-клиента Alfresco.
 
 > **Русская версия** · [English version ↓](#english-version)
+
+## Новое в 1.2.0: выборочная индексация ZIP (только модифицированный Alfresco)
+
+**Важно:** глубокая индексация архивов **НЕ является стандартной функцией Alfresco Community 26.3**. Она работает только с отдельно модифицированным сервером **ECorp Alfresco 26.3.0.128**, в котором изменён `NodeContentGet` и зарегистрирована модель с аспектом `ecorp:deepIndexable` и свойством `ecorp:deepIndex`. Обычные операции библиотеки сохраняют совместимость со штатным ACS. Сам клиент не извлекает текст и не индексирует архив: он только добавляет метаданные при создании документа.
+
+Использование для `byte[]` и потоковой загрузки:
+
+```java
+NodeEntry indexed = alfresco.content().upload(
+    new UploadRequest(folderId, "archive.zip", zipBytes), true);
+
+NodeEntry regular = alfresco.content().upload(
+    new UploadRequest(folderId, "other.zip", otherZipBytes), false);
+
+NodeEntry streamed = alfresco.content().upload(
+    new StreamingUploadRequest(folderId, "large.zip", zipResource), true);
+```
+
+При `true` API **в том же multipart-запросе создания узла** передаёт `aspectNames` с `ecorp:deepIndexable` и свойство `ecorp:deepIndex=true`; существующие аспекты, свойства и параметры загрузки сохраняются. Ограничения по расширению имени файла в клиенте нет: фактическую поддержку архива и параметра `includeContents` определяет серверный Transform Core. При `false` используется исходная загрузка без добавления политики. Старые `upload(request)` продолжают работать без изменений.
+
+Параметр предполагается **неизменяемым после загрузки на уровне приложения ECorp**; переключение существующих документов и очистка ранее индексированного текста в этом релизе не реализуются. Поддержка вложенных архивов, лимиты трансформации и конкретные форматы зависят от Transform Core и здесь не гарантируются. Необходимо развёртывание совместимого патча Репозитория и модели до выполнения запроса; на стандартном ACS `true` может завершиться ошибкой неизвестного аспекта/свойства и не включит глубокую индексацию.
 
 ## Архитектура
 
@@ -607,11 +630,22 @@ Edition 26.2.0.
 
 # English version
 
-# Alfresco Community Spring Services 1.1.0
+# Alfresco Community Spring Services 1.2.0
 
 High-level Spring Boot 4.1 / Java 21 integration layer for Alfresco
 Community Edition, built on top of the generated typed Alfresco REST
 client.
+
+## New in 1.3.0: selective archive deep indexing (patched Alfresco only)
+
+**Important:** Deep indexing of archive contents is **NOT supported by stock Alfresco Community 26.3** through this library. This opt-in API requires the separately **ECorp-patched Alfresco Repository 26.3.0.128**, its modified `NodeContentGet`, and the custom `ecorp:deepIndexable` aspect / `ecorp:deepIndex` boolean property. The client only sets upload metadata; content extraction and indexing remain server-side.
+
+```java
+alfresco.content().upload(new UploadRequest(folderId, "archive.zip", bytes), true);
+alfresco.content().upload(new StreamingUploadRequest(folderId, "archive.zip", resource), true);
+```
+
+A `true` flag adds the aspect and property to the **original node-creation multipart request**; a `false` flag and existing `upload(request)` calls preserve original behavior. There is no client-side extension whitelist; actual archive-to-text and `includeContents` support depends on the server Transform Core. Other metadata is preserved. The ECorp integration intends the flag to be immutable after creation; changing it later, removing indexed text, nested-archive limits, and transform failure behavior are not covered by this release. A stock ACS deployment will not enable archive deep indexing and may reject the custom aspect/property.
 
 ## Architecture
 

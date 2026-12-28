@@ -96,6 +96,29 @@ public class AlfrescoDocumentService {
      * @return RU: созданный узел. EN: created node.
      */
     public NodeEntry upload(StreamingUploadRequest request) { return content.upload(request); }
+
+    /**
+     * RU: Загружает ZIP с признаком глубокой индексации при создании (только патченный Alfresco).
+     * EN: Uploads ZIP with deep indexing metadata at creation (patched Alfresco only).
+     * @param request RU: запрос загрузки. EN: upload request.
+     * @param deepIndex RU: включить глубокую индексацию. EN: enable deep indexing.
+     * @return RU: созданный узел. EN: created node.
+     */
+    public NodeEntry upload(UploadRequest request, boolean deepIndex) {
+        return content.upload(request, deepIndex);
+    }
+
+    /**
+     * RU: Потоковая загрузка ZIP с признаком глубокой индексации при создании (только патченный Alfresco).
+     * EN: Streaming ZIP upload with deep indexing metadata at creation (patched Alfresco only).
+     * @param request RU: запрос потоковой загрузки. EN: streaming upload request.
+     * @param deepIndex RU: включить глубокую индексацию. EN: enable deep indexing.
+     * @return RU: созданный узел. EN: created node.
+     */
+    public NodeEntry upload(StreamingUploadRequest request, boolean deepIndex) {
+        return content.upload(request, deepIndex);
+    }
+
         /**
      * <p><strong>RU:</strong> получает бинарное содержимое из Alfresco для передачи клиенту, сохранения или дальнейшей обработки.</p>
      * <p><strong>EN:</strong> retrieves binary content from Alfresco for client delivery, storage, or further processing.</p>
