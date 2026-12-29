@@ -4,6 +4,33 @@
 
 **EN:** Adds opt-in archive deep indexing via `upload(request, true)` for byte-array and streaming uploads. The client sets `ecorp:deepIndexable` and `ecorp:deepIndex=true` on node creation using the universal `ArchiveDeepIndexPolicy`, without client-side extension checks. **Requires ECorp-patched Alfresco Repository 26.3.0.128 and its custom content model; not a stock ACS feature.** Actual archive support depends on the configured Transform Core: ZIP containing PDF has been verified, while other formats still need testing. Existing upload signatures remain compatible. See README and CHANGELOG.
 
+## Metadata API correction / Исправление API метаданных (1.2.0)
+
+**RU:** Обновление свойств теперь принимает `Map<String, Object>` в
+`AlfrescoMetadataService.updateProperties(...)`,
+`AlfrescoDocumentService.updateMetadata(...)` и
+`AlfrescoContentService.update(...)`. Добавлен
+`AlfrescoMetadataService.updateMetadata(nodeId, aspectNames, properties)`
+для одного запроса обновления аспектов и свойств. Список аспектов — полное
+целевое состояние, поэтому сохраняйте существующие значения; оба параметра
+`null` недопустимы. Изменение **несовместимо на уровне исходного кода**
+с переменными `Map<String, String>`. Исправлен пропущенный тип в
+`AlfrescoContentService.update(...)`, который приводил к ошибке компиляции.
+Версия не повышалась. Метаданные получателей сами по себе не обеспечивают
+ACL-защиту поиска; требуются серверные проверки прав.
+
+**EN:** Metadata updates now use `Map<String, Object>` in
+`AlfrescoMetadataService.updateProperties(...)`,
+`AlfrescoDocumentService.updateMetadata(...)`, and
+`AlfrescoContentService.update(...)`. Added
+`AlfrescoMetadataService.updateMetadata(nodeId, aspectNames, properties)`
+to update the complete aspect list and typed properties in one request.
+Preserve existing aspects; both values cannot be `null`. This is a
+**Java source API change** for `Map<String, String>` variables. A missed
+signature in `AlfrescoContentService.update(...)` caused a compilation failure
+and was corrected without a version bump. Recipient metadata alone does not
+enforce ACL-filtered search.
+
 ## Build / Сборка
 
 Run `mvn clean verify` at repository root, followed by `mvn clean test` in `examples/quickstart` after installing the library with `mvn clean install`. Verify actual upload and ZIP searches against the patched Alfresco before publishing.

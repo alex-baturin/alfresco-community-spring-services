@@ -377,6 +377,55 @@ VersionPaging history = versions.history(nodeId, 0, 100);
 переменные окружения `ALFRESCO_TEST_*`, что и остальные интеграционные
 тесты.
 
+### Типизированные метаданные и аспекты (1.2.0)
+
+Значения свойств при **обновлении** узла теперь принимаются как
+`Map<String, Object>`, а не `Map<String, String>`. Поддерживаются строки,
+числа, логические значения и списки при условии, что их допускает модель
+контента, зарегистрированная в Alfresco. Уточнение типов сделано в
+`NodeBodyUpdate`, `AlfrescoMetadataService`, `AlfrescoDocumentService`
+и методе `AlfrescoContentService.update(...)`.
+
+```java
+// Обновление отдельных свойств:
+alfresco.metadata().updateProperties(nodeId, Map.of(
+    "cm:title", "Письмо",
+    "cm:description", "Входящая корреспонденция"
+));
+
+// Обновление аспектов и свойств одним запросом:
+List<String> aspects = new ArrayList<>(alfresco.metadata().aspects(nodeId));
+if (!aspects.contains("cm:titled")) {
+    aspects.add("cm:titled");
+}
+alfresco.metadata().updateMetadata(nodeId, aspects, Map.of(
+    "cm:title", "Уточнённое название"
+));
+```
+
+`updateMetadata(nodeId, aspectNames, properties)` отправляет **один** запрос
+обновления узла. `aspectNames` — **полный целевой список аспектов**, а не
+список добавляемых: пропущенные существующие аспекты могут быть удалены.
+Перед добавлением аспекта сохраните существующие аспекты (как в примере)
+либо используйте `addAspect(nodeId, aspect)`. `null` для `aspectNames`
+означает «не менять аспекты», `null` для `properties` — «не менять свойства»;
+оба значения `null` одновременно запрещены.
+
+Метод `AlfrescoContentService.update(nodeId, name, aspects, properties)`
+также принимает `Map<String, Object>`. Это **изменение Java API**: код,
+передающий переменную `Map<String, String>`, нужно перевести на
+`Map<String, Object>` (дженерики Java инвариантны). То же относится к
+`AlfrescoDocumentService.updateMetadata(...)`. Литерал `Map.of(...)` часто
+не требует изменений. Библиотека не регистрирует аспекты автоматически:
+пользовательские QNames, например `ecorp:recipientIds`, требуют модели
+контента в самом Repository.
+
+**Безопасность:** свойства `owner`/`sender`/`recipient` не заменяют ACL.
+Настроенный по умолчанию клиент действует от одной учётной записи Alfresco;
+поиск под ней **не фильтруется автоматически** по правам текущего пользователя
+ECorp. Перед предоставлением поиска и файлов конечным пользователям следует
+обеспечить эффективную проверку прав.
+
 ## Разрешения / ACL
 
 Высокоуровневые операции ACL доступны через `AlfrescoPermissionService`
@@ -982,6 +1031,50 @@ current document bytes.
 The `AlfrescoMetadataVersionIntegrationTest` exercises metadata, aspects
 and major-version creation against a real ACS instance using the same
 `ALFRESCO_TEST_*` environment variables as the other integration tests.
+
+### Typed metadata and aspects (1.2.0)
+
+Node update methods accept `Map<String, Object>` rather than
+`Map<String, String>` for property values. Strings, numbers, booleans and
+lists may be supplied **where permitted by the content model registered in
+Alfresco**. This is reflected in `NodeBodyUpdate`, `AlfrescoMetadataService`,
+`AlfrescoDocumentService` and `AlfrescoContentService.update(...)`.
+
+```java
+// Update selected properties:
+alfresco.metadata().updateProperties(nodeId, Map.of(
+    "cm:title", "Incoming letter",
+    "cm:description", "Correspondence"
+));
+
+// Update aspects and properties in a single request:
+List<String> aspects = new ArrayList<>(alfresco.metadata().aspects(nodeId));
+if (!aspects.contains("cm:titled")) {
+    aspects.add("cm:titled");
+}
+alfresco.metadata().updateMetadata(nodeId, aspects, Map.of(
+    "cm:title", "Reviewed letter"
+));
+```
+
+`updateMetadata(nodeId, aspectNames, properties)` performs **one** node
+update. `aspectNames` specifies the **complete desired aspect set**, not an
+incremental addition; omitted aspects may be removed. Preserve existing
+aspects (as above) or use `addAspect(nodeId, aspect)` instead. Pass `null`
+for either argument to leave that part unchanged; passing both as `null` is
+invalid.
+
+`AlfrescoContentService.update(nodeId, name, aspects, properties)` also uses
+`Map<String, Object>`. This is a **Java source API change**: a variable typed
+`Map<String, String>` is not assignable to `Map<String, Object>`; change the
+declared variable type. `AlfrescoDocumentService.updateMetadata(...)` is
+similarly affected. `Map.of(...)` literals may continue to compile unchanged.
+Custom `ecorp:*` properties require a deployed content model.
+
+**Security:** Metadata such as owner, sender, and recipient is **not** an
+Alfresco ACL. The default client authenticates as a single technical user;
+search in that context is not automatically ACL-filtered for the current
+ECorp user. Enforce effective authorization before exposing results or files.
 
 ## Permissions / ACL
 

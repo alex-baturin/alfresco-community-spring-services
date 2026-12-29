@@ -2,6 +2,8 @@
 
 ## 1.2.0 — ECorp selective archive deep indexing API (2026-12-28)
 
+- Updated metadata write API to accept typed property values (`Map<String, Object>`) in `NodeBodyUpdate`, `AlfrescoMetadataService`, `AlfrescoDocumentService` and `AlfrescoContentService.update(...)`. Added `AlfrescoMetadataService.updateMetadata(nodeId, aspectNames, properties)` to update aspects and properties in one REST call; aspect names are a **complete desired set**. This deliberately changes the Java source API (`Map<String, String>` variables require adaptation). Corrected a missed `AlfrescoContentService.update(...)` signature that initially broke compilation; no additional version bump.
+
 - Added `upload(request, boolean deepIndex)` overloads for byte-array and streaming uploads in `AlfrescoContentService` and `AlfrescoDocumentService`; existing one-argument methods remain unchanged.
 - `deepIndex=true` attaches `ecorp:deepIndexable` and `ecorp:deepIndex=true` in the original multipart upload, preserving existing aspects, properties and flags; no follow-up PUT is required.
 - Introduced universal `ArchiveDeepIndexPolicy` (replacing the initial `ZipDeepIndexPolicy` design). The client has no filename-extension whitelist; actual archive content extraction is determined by the deployed Transform Core.
@@ -82,3 +84,4 @@
 - No Java code, dependency changes, ECorp services, or Docker port bindings modified.
 - Apply relative to the repository root `alfresco-community-spring-services`.
 - Static text checks only; integration tests and live Docker startup were not run.
+

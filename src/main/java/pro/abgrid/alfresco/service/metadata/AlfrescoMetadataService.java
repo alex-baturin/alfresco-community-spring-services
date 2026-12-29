@@ -64,9 +64,38 @@ public class AlfrescoMetadataService {
      * @return RU: результат операции в модели high-level/generated API; конкретный тип отражает ответ Alfresco. EN: operation result represented by the high-level/generated API model; the concrete type reflects the Alfresco response.
      */
 
-    public Node updateProperties(String nodeId, Map<String, String> properties) {
+    public Node updateProperties(String nodeId, Map<String, Object> properties) {
         NodeBodyUpdate body = new NodeBodyUpdate();
         body.setProperties(properties);
+        return api.updateNode(nodeId, List.of("properties", "aspectNames"), null, body).getEntry();
+    }
+
+    /**
+     * RU: Обновляет список аспектов и типизированные свойства одним REST-запросом.
+     * Список аспектов передаётся как полное целевое состояние: существующие аспекты,
+     * не включённые в него, могут быть удалены. Для добавления одного аспекта
+     * используйте {@link #addAspect(String, String)}.
+     * EN: Replaces aspect list and updates typed properties in one REST request.
+     * The aspects list is the complete desired list; omitted existing aspects may be removed.
+     *
+     * @param nodeId RU: UUID узла. EN: node UUID.
+     * @param aspectNames RU: полный список аспектов или null, чтобы их не изменять.
+     *                    EN: complete aspect list or null to leave aspects unchanged.
+     * @param properties RU: свойства с типизированными значениями или null.
+     *                   EN: typed properties or null.
+     * @return RU: обновлённый узел. EN: updated node.
+     */
+    public Node updateMetadata(String nodeId, List<String> aspectNames, Map<String, Object> properties) {
+        if (aspectNames == null && properties == null) {
+            throw new IllegalArgumentException("aspectNames and properties cannot both be null");
+        }
+        NodeBodyUpdate body = new NodeBodyUpdate();
+        if (aspectNames != null) {
+            body.setAspectNames(new ArrayList<>(new LinkedHashSet<>(aspectNames)));
+        }
+        if (properties != null) {
+            body.setProperties(properties);
+        }
         return api.updateNode(nodeId, List.of("properties", "aspectNames"), null, body).getEntry();
     }
 

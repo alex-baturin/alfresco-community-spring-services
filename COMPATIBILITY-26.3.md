@@ -26,3 +26,24 @@
 ## Namespace high-level API / Высокоуровневый API пространств имён
 
 `getPrefixUriMap()` unwraps the live-verified `list.entries[].entry.prefixUriMap` structure into an immutable `Map<String,String>` (URI to prefix). `getUriByPrefix(prefix)` returns an `Optional<String>`; `listRaw()` remains available. Both convenience methods use live REST data and do not cache the registry. The new convenience tests must still be run against the local ACS instance after applying this patch.
+
+## ECorp client 1.2.0: metadata updates and authorization
+
+- Typed properties in high-level update APIs use `Map<String, Object>`. For
+  existing `Map<String, String>` variables, change the declared type in
+  application code; an ordinary `Map<String, String>` is not a subtype of
+  `Map<String, Object>`.
+- `metadata().updateMetadata(nodeId, aspectNames, properties)` updates the
+  complete desired aspect list and supplied properties in one REST call.
+  Preserve existing aspects where necessary; either argument can be null to
+  leave it unchanged, but both null is rejected.
+- These metadata APIs use the **ordinary Alfresco node update REST API**;
+  they do not depend on the ECorp-patched Repository. In contrast,
+  selective archive deep indexing (`upload(request, true)`) requires the
+  matching custom content model and patched Repository 26.3.0.128.
+- Owner/sender/recipient metadata does **not** grant ACL rights. Requests
+  made with the configured technical Alfresco credentials do not inherit
+  an ECorp end user's permissions. Apply and verify effective ACL checks
+  before exposing full-text results and document contents.
+- This note documents API and deployment expectations, **not** a new live
+  Alfresco integration-test certification.

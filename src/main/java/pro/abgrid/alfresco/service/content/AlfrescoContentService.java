@@ -84,7 +84,7 @@ public class AlfrescoContentService {
      * @return RU: результат операции в модели high-level/generated API; конкретный тип отражает ответ Alfresco. EN: operation result represented by the high-level/generated API model; the concrete type reflects the Alfresco response.
      */
 
-    public NodeEntry update(String nodeId, String name, List<String> aspects, Map<String,String> properties) {
+    public NodeEntry update(String nodeId, String name, List<String> aspects, Map<String, Object> properties) {
         NodeBodyUpdate b=new NodeBodyUpdate(); b.setName(name); b.setAspectNames(aspects); b.setProperties(properties); return nodes.updateNode(nodeId,null,null,b);
     }
         /**

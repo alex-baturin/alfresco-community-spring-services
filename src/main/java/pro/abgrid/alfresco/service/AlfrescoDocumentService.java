@@ -214,7 +214,7 @@ public class AlfrescoDocumentService {
      * @return RU: результат операции в модели high-level/generated API; конкретный тип отражает ответ Alfresco. EN: operation result represented by the high-level/generated API model; the concrete type reflects the Alfresco response.
      */
 
-    public Node updateMetadata(String nodeId, Map<String, String> properties) { return metadata.updateProperties(nodeId, properties); }
+    public Node updateMetadata(String nodeId, Map<String, Object> properties) { return metadata.updateProperties(nodeId, properties); }
         /**
      * <p><strong>RU:</strong> добавляет связь, значение или дочерний объект к существующему объекту Alfresco.</p>
      * <p><strong>EN:</strong> adds a relation, value, or child object to an existing Alfresco object.</p>
